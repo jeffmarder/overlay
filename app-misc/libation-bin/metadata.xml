@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>jeffmarder@fastmail.com</email>
+		<name>Jeff Marder</name>
+	</maintainer>
+	<upstream>
+		<remote-id type="github">rmcrackan/Libation</remote-id>
+	</upstream>
+	<longdescription lang="en">
+		Libation manages and downloads an Audible audiobook library. This package
+		installs upstream's self-contained Linux build (the .NET runtime is bundled),
+		so no .NET SDK is needed.
+	</longdescription>
+</pkgmetadata>
