@@ -1,0 +1,16 @@
+[Unit]
+Description=NetBird mesh VPN client
+Documentation=https://docs.netbird.io
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+# Logs go to the journal (journalctl -u netbird). Only root and members of
+# wheel may talk to the daemon socket (netbird up/down/status, the tray app).
+ExecStart=/usr/bin/netbird service run --log-file console --allow-group wheel
+Restart=on-failure
+RestartSec=5
+StateDirectory=netbird
+
+[Install]
+WantedBy=multi-user.target

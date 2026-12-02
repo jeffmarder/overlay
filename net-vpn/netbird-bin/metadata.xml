@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>jeffmarder@fastmail.com</email>
+		<name>Jeff Marder</name>
+	</maintainer>
+	<use>
+		<flag name="gui">Install the NetBird tray app (netbird-ui; needs GTK 4 and <pkg>net-libs/webkit-gtk</pkg>:6)</flag>
+	</use>
+	<upstream>
+		<remote-id type="github">netbirdio/netbird</remote-id>
+	</upstream>
+	<longdescription lang="en">
+		NetBird client: a WireGuard-based private mesh network between your machines.
+		Installs upstream's prebuilt release binaries.
+	</longdescription>
+</pkgmetadata>

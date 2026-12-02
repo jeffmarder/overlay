@@ -6,6 +6,7 @@ gets wrong. The Gentoo counterpart of `packages/` in my NixOS repo.
 | Package | What |
 |---|---|
 | `app-misc/libation-bin` | Libation from upstream's self-contained RPM. GURU's `app-misc/libation` builds from source and requires the source-built .NET SDK |
+| `net-vpn/netbird-bin` | NetBird client from upstream's release binaries, with a systemd unit (journal logging, socket limited to `wheel`). `gui` (default) adds the tray app; it needs `net-libs/webkit-gtk:6`, which is prebuilt with `net-libs/webkit-gtk keyring` in `package.use` |
 
 ## Using it on a machine
 
@@ -18,8 +19,8 @@ sudo tee /etc/portage/repos.conf/local.conf >/dev/null <<'CONF'
 location = /var/db/repos/local
 auto-sync = no
 CONF
-echo 'app-misc/libation-bin ~amd64' | sudo tee /etc/portage/package.accept_keywords/local
-sudo emerge -av app-misc/libation-bin
+printf 'app-misc/libation-bin ~amd64\nnet-vpn/netbird-bin ~amd64\n' | sudo tee /etc/portage/package.accept_keywords/local
+sudo emerge -av app-misc/libation-bin net-vpn/netbird-bin
 ```
 
 The overlay lives in `/var/db/repos/local`, owned by me (edit and commit without
