@@ -10,6 +10,25 @@ gets wrong. The Gentoo counterpart of `packages/` in my NixOS repo.
 | `app-misc/libation-bin` | Libation from upstream's self-contained RPM. GURU's `app-misc/libation` builds from source and requires the source-built .NET SDK |
 | `net-vpn/netbird-bin` | NetBird client from upstream's release binaries, with a systemd unit (journal logging, socket limited to `wheel`). `gui` (default) adds the tray app; it needs `net-libs/webkit-gtk:6`, which is prebuilt with `net-libs/webkit-gtk keyring` in `package.use` |
 
+## This repo vs. gentoo-config
+
+Two separate git repos, easy to mix up:
+
+| | This overlay | `~/Work/gentoo-config` |
+|---|---|---|
+| Holds | Ebuilds: *what* can be installed | A copy of `/etc/portage`: *how* things build (USE flags, keywords, `make.conf`, `repos.conf`) |
+| Real location | `/var/db/repos/local` (`~/Work/gentoo-overlay` is a symlink to it) | `/etc/portage` (root-owned, not git); the repo is a backup copy |
+| After a change | Commit here, in place. No rsync, ever | rsync `/etc/portage/` into it (command in its README), then commit there |
+
+They meet in two places: `/etc/portage/repos.conf/local.conf` registers this
+overlay with Portage, and `/etc/portage/package.accept_keywords/local` unmasks its
+`~amd64` packages. Both files are in `/etc/portage`, so they're backed up in
+gentoo-config, not here.
+
+If a `portage/` directory ever shows up in this repo, the gentoo-config rsync was
+run from the wrong directory: `git reset --hard` to the previous commit, then
+delete any empty directories left behind (git doesn't track them).
+
 ## Using it on a machine
 
 ```sh
