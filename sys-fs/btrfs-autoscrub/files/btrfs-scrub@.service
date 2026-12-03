@@ -1,0 +1,11 @@
+[Unit]
+Description=btrfs scrub of %f
+Documentation=man:btrfs-scrub(8)
+ConditionPathIsMountPoint=%f
+RequiresMountsFor=%f
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/btrfs scrub start -B %f
+Nice=19
+IOSchedulingClass=idle

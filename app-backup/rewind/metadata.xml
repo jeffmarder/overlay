@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>jeffmarder@fastmail.com</email>
+		<name>Jeff Marder</name>
+	</maintainer>
+	<upstream>
+		<remote-id type="github">jeffmarder/rewind</remote-id>
+	</upstream>
+	<longdescription lang="en">
+		A Qt Quick app for browsing and restoring earlier versions of files in a
+		Btrfs home folder from Snapper snapshots, with a small on-demand privileged
+		D-Bus helper that opens snapshot files with the caller's own permissions.
+	</longdescription>
+</pkgmetadata>

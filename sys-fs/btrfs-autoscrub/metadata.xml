@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>jeffmarder@fastmail.com</email>
+		<name>Jeff Marder</name>
+	</maintainer>
+	<longdescription lang="en">
+		Template systemd units (btrfs-scrub@.service/.timer) that scrub a btrfs
+		filesystem monthly at idle I/O priority, catching silent corruption.
+		The Gentoo counterpart of NixOS services.btrfs.autoScrub.
+	</longdescription>
+</pkgmetadata>
