@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>jeffmarder@fastmail.com</email>
+		<name>Jeff Marder</name>
+	</maintainer>
+	<upstream>
+		<remote-id type="github">TamtamHero/fw-fanctrl</remote-id>
+	</upstream>
+	<longdescription lang="en">
+		A systemd service that replaces the Framework embedded controller's fan
+		curve with selectable strategies (laziest to very-agile), with a separate
+		strategy on battery.
+	</longdescription>
+</pkgmetadata>
