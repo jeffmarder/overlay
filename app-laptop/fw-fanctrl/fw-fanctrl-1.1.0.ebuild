@@ -50,8 +50,10 @@ python_install_all() {
 
 pkg_postinst() {
 	if [[ -z ${REPLACING_VERSIONS} ]]; then
-		elog "Enable the daemon and its sleep hook:"
-		elog "  systemctl enable --now fw-fanctrl.service fw-fanctrl-suspend.service"
+		elog "Start the daemon and enable its sleep hook (enable only: starting"
+		elog "the hook pauses fan control until the next resume):"
+		elog "  systemctl enable --now fw-fanctrl.service"
+		elog "  systemctl enable fw-fanctrl-suspend.service"
 		elog "Strategies and the one used on battery (strategyOnDischarging)"
 		elog "are set in /etc/fw-fanctrl/config.json."
 	fi
