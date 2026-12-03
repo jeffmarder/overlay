@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>jeffmarder@fastmail.com</email>
+		<name>Jeff Marder</name>
+	</maintainer>
+	<longdescription lang="en">
+		A systemd oneshot that runs framework_tool --charge-limit at boot, so the
+		embedded controller stops charging at the configured percentage. The
+		Gentoo counterpart of the charge-limit service in my NixOS framework role.
+	</longdescription>
+</pkgmetadata>

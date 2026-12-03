@@ -1,0 +1,12 @@
+[Unit]
+Description=Set Framework battery charge limit
+ConditionPathExists=/dev/cros_ec
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+EnvironmentFile=/etc/framework-charge-limit.conf
+ExecStart=/usr/bin/framework_tool --charge-limit ${CHARGE_LIMIT}
+
+[Install]
+WantedBy=multi-user.target
