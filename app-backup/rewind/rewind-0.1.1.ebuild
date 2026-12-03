@@ -8,14 +8,9 @@ PYTHON_COMPAT=( python3_{12..14} )
 
 inherit desktop distutils-r1 optfeature xdg
 
-# v0.1.0 is not tagged upstream yet: fetch the commit that set the version.
-# Once the tag exists, switch SRC_URI to archive/refs/tags/v${PV} and drop S.
-COMMIT="b2820354e8128ccb57de503a766b28fcd414a61d"
-
 DESCRIPTION="Browse and restore earlier versions of your files from Btrfs/Snapper home snapshots"
 HOMEPAGE="https://github.com/jeffmarder/rewind"
-SRC_URI="https://github.com/jeffmarder/${PN}/archive/${COMMIT}.tar.gz -> ${P}.gh.tar.gz"
-S="${WORKDIR}/${PN}-${COMMIT}"
+SRC_URI="https://github.com/jeffmarder/${PN}/archive/refs/tags/v${PV}.tar.gz -> ${P}.gh.tar.gz"
 
 LICENSE="GPL-3+"
 SLOT="0"
@@ -38,13 +33,6 @@ RDEPEND="
 BDEPEND="
 	test? ( ${RDEPEND} )
 "
-
-PATCHES=(
-	# Gentoo's PySide before 6.12 has no QtQuickControls2 module; set the
-	# Controls style through QT_QUICK_CONTROLS_STYLE instead. Upstream after
-	# b282035.
-	"${FILESDIR}"/${P}-no-qtquickcontrols2.patch
-)
 
 src_prepare() {
 	distutils-r1_src_prepare
