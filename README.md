@@ -5,6 +5,7 @@ gets wrong. The Gentoo counterpart of `packages/` in my NixOS repo.
 
 | Package | What |
 |---|---|
+| `app-backup/rewind` | Rewind (my app): browse and restore earlier versions of files from Btrfs/Snapper home snapshots, plus its on-demand D-Bus helper, launcher entry and Dolphin menu items. Needs `dev-python/pyside quick` in `package.use` |
 | `app-laptop/framework-charge-limit` | Boot-time systemd oneshot running `framework_tool --charge-limit`; the limit (default 80) is `CHARGE_LIMIT` in `/etc/framework-charge-limit.conf` |
 | `app-laptop/fw-fanctrl` | Framework fan curve daemon (TamtamHero/fw-fanctrl), built with distutils-r1 instead of upstream's install.sh (which pip-installs into `/usr` and drops its own `framework_tool` in `/usr/bin`). Uses `app-laptop/framework_tool` from ::gentoo |
 | `app-misc/libation-bin` | Libation from upstream's self-contained RPM. GURU's `app-misc/libation` builds from source and requires the source-built .NET SDK |
@@ -41,8 +42,9 @@ sudo tee /etc/portage/repos.conf/local.conf >/dev/null <<'CONF'
 location = /var/db/repos/local
 auto-sync = no
 CONF
-printf 'app-laptop/framework-charge-limit ~amd64\napp-laptop/fw-fanctrl ~amd64\napp-misc/libation-bin ~amd64\nnet-vpn/netbird-bin ~amd64\nsys-fs/btrfs-autoscrub ~amd64\n' | sudo tee /etc/portage/package.accept_keywords/local
-sudo emerge -av app-laptop/framework-charge-limit app-laptop/fw-fanctrl app-misc/libation-bin net-vpn/netbird-bin sys-fs/btrfs-autoscrub
+printf 'app-backup/rewind ~amd64\napp-laptop/framework-charge-limit ~amd64\napp-laptop/fw-fanctrl ~amd64\napp-misc/libation-bin ~amd64\nnet-vpn/netbird-bin ~amd64\nsys-fs/btrfs-autoscrub ~amd64\n' | sudo tee /etc/portage/package.accept_keywords/local
+echo 'dev-python/pyside quick' | sudo tee /etc/portage/package.use/rewind
+sudo emerge -av app-backup/rewind app-laptop/framework-charge-limit app-laptop/fw-fanctrl app-misc/libation-bin net-vpn/netbird-bin sys-fs/btrfs-autoscrub
 ```
 
 The overlay lives in `/var/db/repos/local`, owned by me (edit and commit without

@@ -6,7 +6,7 @@ EAPI=8
 DISTUTILS_USE_PEP517=setuptools
 PYTHON_COMPAT=( python3_{12..14} )
 
-inherit distutils-r1 optfeature xdg
+inherit desktop distutils-r1 optfeature xdg
 
 # v0.1.0 is not tagged upstream yet: fetch the commit that set the version.
 # Once the tag exists, switch SRC_URI to archive/refs/tags/v${PV} and drop S.
@@ -38,6 +38,22 @@ RDEPEND="
 BDEPEND="
 	test? ( ${RDEPEND} )
 "
+
+PATCHES=(
+	# Gentoo's PySide before 6.12 has no QtQuickControls2 module; set the
+	# Controls style through QT_QUICK_CONTROLS_STYLE instead. Upstream after
+	# b282035.
+	"${FILESDIR}"/${P}-no-qtquickcontrols2.patch
+)
+
+src_prepare() {
+	distutils-r1_src_prepare
+
+	# The unit points at /usr/share/doc/rewind/README.md; Gentoo installs
+	# docs compressed under ${PF}.
+	sed -i "s|^Documentation=.*|Documentation=${HOMEPAGE}|" \
+		helper/rewind-helper.service || die
+}
 
 python_test() {
 	local -x PYTHONPATH="${S}/src:${S}/tests"
