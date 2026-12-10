@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<!-- maintainer-needed -->
+	<use>
+		<flag name="desktop">The Plasma desktop and graphical programs</flag>
+		<flag name="dev">Development tools and containers</flag>
+		<flag name="virt">Virtual machines: libvirt and virt-manager</flag>
+		<flag name="laptop">Power profiles, fingerprint login, laptop audio firmware</flag>
+		<flag name="framework">Framework laptop tools</flag>
+		<flag name="gaming">Game controller rules</flag>
+	</use>
+</pkgmetadata>
