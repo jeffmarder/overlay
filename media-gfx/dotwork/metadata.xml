@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>jeffmarder@fastmail.com</email>
+		<name>Jeff Marder</name>
+	</maintainer>
+	<upstream>
+		<remote-id type="github">jeffmarder/dotwork</remote-id>
+	</upstream>
+	<longdescription lang="en">
+		A Qt Quick app for KDE Plasma that designs QR codes: seven kinds of
+		content, styled bodies and corner eyes, colors and gradients, a logo in
+		the middle, PNG and SVG export, and a library of saved codes.
+	</longdescription>
+</pkgmetadata>

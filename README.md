@@ -9,6 +9,7 @@ gets wrong. The Gentoo counterpart of `packages/` in my NixOS repo.
 | `app-laptop/framework-charge-limit` | Boot-time systemd oneshot running `framework_tool --charge-limit`; the limit (default 80) is `CHARGE_LIMIT` in `/etc/framework-charge-limit.conf` |
 | `app-laptop/fw-fanctrl` | Framework fan curve daemon (TamtamHero/fw-fanctrl), built with distutils-r1 instead of upstream's install.sh (which pip-installs into `/usr` and drops its own `framework_tool` in `/usr/bin`). Uses `app-laptop/framework_tool` from ::gentoo |
 | `app-misc/libation-bin` | Libation from upstream's self-contained RPM. GURU's `app-misc/libation` builds from source and requires the source-built .NET SDK |
+| `media-gfx/dotwork` | Dotwork (my app): a QR code designer for Plasma, with its launcher entry and icon. Needs `dev-python/pyside quick` in `package.use`, like Rewind |
 | `sys-fs/btrfs-autoscrub` | Template units `btrfs-scrub@.service/.timer`: monthly scrub at idle I/O priority, one instance per filesystem (`btrfs-scrub@-.timer` for `/`). Like NixOS `services.btrfs.autoScrub`; ::gentoo has no btrfsmaintenance |
 | `net-vpn/netbird-bin` | NetBird client from upstream's release binaries, with a systemd unit (journal logging, socket limited to `wheel`). `gui` (default) adds the tray app; it needs `net-libs/webkit-gtk:6`, which is prebuilt with `net-libs/webkit-gtk keyring` in `package.use` |
 
@@ -42,9 +43,9 @@ sudo tee /etc/portage/repos.conf/local.conf >/dev/null <<'CONF'
 location = /var/db/repos/local
 auto-sync = no
 CONF
-printf 'app-backup/rewind ~amd64\napp-laptop/framework-charge-limit ~amd64\napp-laptop/fw-fanctrl ~amd64\napp-misc/libation-bin ~amd64\nnet-vpn/netbird-bin ~amd64\nsys-fs/btrfs-autoscrub ~amd64\n' | sudo tee /etc/portage/package.accept_keywords/local
+printf 'app-backup/rewind ~amd64\napp-laptop/framework-charge-limit ~amd64\napp-laptop/fw-fanctrl ~amd64\napp-misc/libation-bin ~amd64\nmedia-gfx/dotwork ~amd64\nnet-vpn/netbird-bin ~amd64\nsys-fs/btrfs-autoscrub ~amd64\n' | sudo tee /etc/portage/package.accept_keywords/local
 echo 'dev-python/pyside quick' | sudo tee /etc/portage/package.use/rewind
-sudo emerge -av app-backup/rewind app-laptop/framework-charge-limit app-laptop/fw-fanctrl app-misc/libation-bin net-vpn/netbird-bin sys-fs/btrfs-autoscrub
+sudo emerge -av app-backup/rewind app-laptop/framework-charge-limit app-laptop/fw-fanctrl app-misc/libation-bin media-gfx/dotwork net-vpn/netbird-bin sys-fs/btrfs-autoscrub
 ```
 
 The overlay lives in `/var/db/repos/local`, owned by me (edit and commit without
