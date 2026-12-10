@@ -1,10 +1,17 @@
 # gentoo-overlay
 
-My local Gentoo overlay (repo name `local`): software Gentoo lacks, or packages it
-gets wrong. The Gentoo counterpart of `packages/` in my NixOS repo.
+My local Gentoo overlay (repo name `local`). It holds two things:
+
+- `app-meta/environment`, one metapackage that lists every program I install, with roles
+  as USE flags;
+- packages for software Gentoo lacks, or gets wrong. The Gentoo counterpart of `packages/`
+  in my NixOS repo.
+
+## Packages
 
 | Package | What |
 |---|---|
+| `app-meta/environment` | The metapackage. Installs nothing itself; depends on everything I want. Programs outside a `role? ( ... )` block go on every machine, the rest only where that role is switched on. See "The metapackage" below |
 | `app-backup/rewind` | Rewind (my app): browse and restore earlier versions of files from Btrfs/Snapper home snapshots, plus its on-demand D-Bus helper, launcher entry and Dolphin menu items. Needs `dev-python/pyside quick` in `package.use` |
 | `app-laptop/framework-charge-limit` | Boot-time systemd oneshot running `framework_tool --charge-limit`; the limit (default 80) is `CHARGE_LIMIT` in `/etc/framework-charge-limit.conf` |
 | `app-laptop/fw-fanctrl` | Framework fan curve daemon (TamtamHero/fw-fanctrl), built with distutils-r1 instead of upstream's install.sh (which pip-installs into `/usr` and drops its own `framework_tool` in `/usr/bin`). Uses `app-laptop/framework_tool` from ::gentoo |
@@ -13,43 +20,66 @@ gets wrong. The Gentoo counterpart of `packages/` in my NixOS repo.
 | `sys-fs/btrfs-autoscrub` | Template units `btrfs-scrub@.service/.timer`: monthly scrub at idle I/O priority, one instance per filesystem (`btrfs-scrub@-.timer` for `/`). Like NixOS `services.btrfs.autoScrub`; ::gentoo has no btrfsmaintenance |
 | `net-vpn/netbird-bin` | NetBird client from upstream's release binaries, with a systemd unit (journal logging, socket limited to `wheel`). `gui` (default) adds the tray app; it needs `net-libs/webkit-gtk:6`, which is prebuilt with `net-libs/webkit-gtk keyring` in `package.use` |
 
-## This repo vs. gentoo-config
+## This repo and /etc/portage
 
-Two separate git repos, easy to mix up:
+Two Git repositories that work together:
 
-| | This overlay | `~/Work/gentoo-config` |
+| | This overlay | My `/etc/portage` repository |
 |---|---|---|
-| Holds | Ebuilds: *what* can be installed | A copy of `/etc/portage`: *how* things build (USE flags, keywords, `make.conf`, `repos.conf`) |
-| Real location | `/var/db/repos/local` (`~/Work/gentoo-overlay` is a symlink to it) | `/etc/portage` (root-owned, not git); the repo is a backup copy |
-| After a change | Commit here, in place. No rsync, ever | rsync `/etc/portage/` into it (command in its README), then commit there |
+| Holds | Ebuilds: *what* can be installed, and the list of what is | *How* things build: USE flags, keywords, masks, `make.conf`, `repos.conf`, and each machine's roles |
+| Lives in | `/var/db/repos/local`, owned by me: edit and commit without sudo | `/etc/portage` itself, owned by root: commit with sudo |
 
-They meet in two places: `/etc/portage/repos.conf/local.conf` registers this
-overlay with Portage, and `/etc/portage/package.accept_keywords/local` unmasks its
-`~amd64` packages. Both files are in `/etc/portage`, so they're backed up in
-gentoo-config, not here.
+They meet in three files, all in `/etc/portage`:
 
-If a `portage/` directory ever shows up in this repo, the gentoo-config rsync was
-run from the wrong directory: `git reset --hard` to the previous commit, then
-delete any empty directories left behind (git doesn't track them).
+- `repos.conf/local.conf` registers this overlay with Portage;
+- `package.accept_keywords/local` accepts its `~amd64` packages (including `app-meta/*`);
+- `hosts/NAME/package.use` has the line `app-meta/* role role ...`, which says which roles
+  that machine gets.
+
+The USE flags the packages above ask for (`dev-python/pyside quick`,
+`net-libs/webkit-gtk keyring`) are in `/etc/portage/package.use/` too.
+
+The full description of the setup is `gentoo-pattern.md` in the `/etc/portage` repository;
+setting up a new machine is its `README.md`.
 
 ## Using it on a machine
+
+`/etc/portage` is cloned first and brings the three files above, so the overlay only has
+to be put in place:
 
 ```sh
 sudo install -d -o $USER -g $USER /var/db/repos/local
 git clone <this repo> /var/db/repos/local
-ln -s /var/db/repos/local ~/Work/gentoo-overlay      # convenience
-sudo tee /etc/portage/repos.conf/local.conf >/dev/null <<'CONF'
-[local]
-location = /var/db/repos/local
-auto-sync = no
-CONF
-printf 'app-backup/rewind ~amd64\napp-laptop/framework-charge-limit ~amd64\napp-laptop/fw-fanctrl ~amd64\napp-misc/libation-bin ~amd64\nmedia-gfx/dotwork ~amd64\nnet-vpn/netbird-bin ~amd64\nsys-fs/btrfs-autoscrub ~amd64\n' | sudo tee /etc/portage/package.accept_keywords/local
-echo 'dev-python/pyside quick' | sudo tee /etc/portage/package.use/rewind
-sudo emerge -av app-backup/rewind app-laptop/framework-charge-limit app-laptop/fw-fanctrl app-misc/libation-bin media-gfx/dotwork net-vpn/netbird-bin sys-fs/btrfs-autoscrub
+sudo emerge --ask app-meta/environment          # no -1: this one belongs in world
 ```
 
-The overlay lives in `/var/db/repos/local`, owned by me (edit and commit without
-sudo), because Portage reads it as user `portage` and my home is 700.
+The overlay lives in `/var/db/repos/local`, owned by me, because Portage reads it as user
+`portage` and my home is 700. `auto-sync = no` in `repos.conf/local.conf` means
+`emerge --sync` leaves it alone; update it with `git pull`.
+
+## The metapackage
+
+`/var/lib/portage/world` holds one line, `app-meta/environment`. Anything not reachable
+from the metapackage is removed by `emerge --depclean`, so its `RDEPEND` is the single
+list of what is installed.
+
+| To | Do |
+|---|---|
+| Try a program | `sudo emerge -1 category/foo` (does not touch world) |
+| Keep it | add `category/foo` to `RDEPEND`, under a role or outside one; rename; commit |
+| Remove a program everywhere | delete its line; rename; commit |
+| Add a role | add the flag to `IUSE` and a `flag? ( ... )` block; switch it on in a machine's host file |
+
+**After any change, rename the ebuild** to a new version, so Portage sees a new list:
+
+```sh
+cd /var/db/repos/local/app-meta/environment
+git mv environment-*.ebuild environment-$(date +%Y%m%d).ebuild    # add .1 for a second change that day
+sudo emerge -avuDN @world
+sudo emerge --ask --depclean
+```
+
+Read the `--depclean` list before saying yes.
 
 ## Updating a -bin package
 
@@ -59,3 +89,9 @@ sudo), because Portage reads it as user `portage` and my home is 700.
 3. Check upstream's changes for new runtime dependencies:
    `ldd` the bundled binaries and look for "not found".
 4. `sudo emerge -av app-misc/libation-bin`, then commit.
+
+## Adding a package
+
+A new category needs a line in `profiles/categories`. A new package needs its `~amd64`
+line in `/etc/portage/package.accept_keywords/local`, and a line in the metapackage if it
+should be installed everywhere its role is.
