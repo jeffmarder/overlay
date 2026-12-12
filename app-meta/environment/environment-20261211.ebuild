@@ -71,6 +71,7 @@ RDEPEND="
 		kde-apps/kcalc
 		kde-apps/kcolorchooser
 		kde-apps/konsole
+		kde-apps/krdc
 		kde-apps/okular
 		kde-apps/yakuake
 		kde-plasma/plasma-meta
