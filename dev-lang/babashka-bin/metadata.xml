@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>jeffmarder@fastmail.com</email>
+		<name>Jeff Marder</name>
+	</maintainer>
+	<upstream>
+		<remote-id type="github">babashka/babashka</remote-id>
+	</upstream>
+	<longdescription lang="en">
+		Babashka (bb) runs Clojure scripts with near-instant startup, for the
+		places where one would otherwise write Bash. This package installs
+		upstream's statically linked release binary, so no JVM is needed.
+	</longdescription>
+</pkgmetadata>

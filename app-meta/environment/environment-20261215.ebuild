@@ -119,7 +119,9 @@ RDEPEND="
 		app-editors/zed
 		app-shells/direnv
 		dev-build/just
+		dev-lang/babashka-bin
 		dev-lang/clojure
+		dev-lang/elixir
 		dev-python/uv
 		dev-util/github-cli
 		dev-vcs/lazygit
