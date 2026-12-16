@@ -16,6 +16,7 @@ IUSE="desktop productivity media dev virt laptop framework gaming"
 RDEPEND="
 	app-admin/btrfs-assistant
 	app-admin/chezmoi
+	app-admin/eclean-kernel
 	app-admin/needrestart
 	app-admin/sudo
 	app-backup/rewind
@@ -63,6 +64,7 @@ RDEPEND="
 	desktop? (
 		app-cdr/isoimagewriter
 		gui-apps/wl-clipboard
+		gui-terms/ghostty
 		kde-apps/ark
 		kde-apps/dolphin
 		kde-apps/filelight
@@ -124,6 +126,8 @@ RDEPEND="
 		dev-lang/elixir
 		dev-python/uv
 		dev-util/github-cli
+		dev-util/pkgcheck
+		dev-util/pkgdev
 		dev-vcs/lazygit
 		net-libs/nodejs
 	)

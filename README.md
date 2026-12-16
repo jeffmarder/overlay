@@ -18,7 +18,7 @@ My local Gentoo overlay (repo name `local`). It holds two things:
 | `app-misc/libation-bin` | Libation from upstream's self-contained RPM. GURU's `app-misc/libation` builds from source and requires the source-built .NET SDK |
 | `dev-lang/babashka-bin` | Babashka (`bb`), the fast-starting Clojure scripting interpreter, from upstream's static release binary. Not in ::gentoo or GURU |
 | `media-gfx/dotwork` | Dotwork (my app): a QR code designer for Plasma, with its launcher entry and icon. Needs `dev-python/pyside quick` in `package.use`, like Rewind |
-| `sys-fs/btrfs-autoscrub` | Template units `btrfs-scrub@.service/.timer`: monthly scrub at idle I/O priority, one instance per filesystem (`btrfs-scrub@-.timer` for `/`). Like NixOS `services.btrfs.autoScrub`; ::gentoo has no btrfsmaintenance |
+| `sys-fs/btrfs-autoscrub` | Template units `btrfs-scrub@.service/.timer`: monthly scrub at idle I/O priority, one instance per filesystem (`btrfs-scrub@-.timer` for `/`). Like NixOS `services.btrfs.autoScrub`. ::gentoo's `sys-fs/btrfsmaintenance` also schedules scrubs, along with balance, trim and defrag; this is the scrub-only alternative |
 | `net-vpn/netbird-bin` | NetBird client from upstream's release binaries, with a systemd unit (journal logging, socket limited to `wheel`). `gui` (default) adds the tray app; it needs `net-libs/webkit-gtk:6`, which is prebuilt with `net-libs/webkit-gtk keyring` in `package.use` |
 
 ## This repo and /etc/portage
