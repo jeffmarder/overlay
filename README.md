@@ -76,15 +76,15 @@ enabled, they also bring in VSCodium and Zed, and virt-manager, respectively.
 | Remove a program everywhere | delete its line; bump, commit |
 | Add a role | add the flag to `IUSE` and a `flag? ( ... )` block; switch it on in a machine's host file |
 
-**After any change**, bump the version to today's date and run the usual update:
+**After any change**, bump the version to today's date:
 
 ```sh
 git mv app-meta/environment/environment-*.ebuild app-meta/environment/environment-$(date +%Y%m%d).ebuild
-sudo emerge -avuDN @world
-sudo emerge --ask --depclean
 ```
 
-Read the `--depclean` list before saying yes.
+Then run the usual update ("Bringing a machine up to date" in the `/etc/portage`
+`README.md`): the world update installs what was added and `--depclean` removes what
+was dropped. Read the `--depclean` list before saying yes.
 
 The new version makes the world update re-merge the metapackage on every machine, so
 its installed dependency record (what `equery depends` and `qdepends` read) always
