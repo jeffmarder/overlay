@@ -8,7 +8,7 @@ PYTHON_COMPAT=( python3_{12..14} )
 
 inherit desktop distutils-r1 optfeature xdg
 
-DESCRIPTION="Design QR codes with your own shapes, colors and logo, and keep them in a library"
+DESCRIPTION="Design QR codes with your own shapes, colors and logo"
 HOMEPAGE="https://github.com/jeffmarder/dotwork"
 SRC_URI="https://github.com/jeffmarder/${PN}/archive/refs/tags/v${PV}.tar.gz -> ${P}.gh.tar.gz"
 

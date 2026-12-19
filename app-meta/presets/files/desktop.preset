@@ -1,0 +1,5 @@
+# desktop
+enable sddm.service
+enable cups.socket
+enable netbird.service
+enable mullvad-daemon.service

@@ -1,0 +1,17 @@
+# Every machine.
+enable NetworkManager.service
+enable avahi-daemon.service
+enable bluetooth.service
+enable fail2ban.service
+enable sshd.service
+enable ufw.service
+enable scx_loader.service
+enable fstrim.timer
+enable snapper-cleanup.timer
+enable snapper-timeline.timer
+# The root filesystem; its subvolumes are scrubbed with it.
+enable btrfs-scrub@.timer -
+# NetworkManager runs the network. systemd's own preset would enable networkd too.
+disable systemd-networkd.service
+disable systemd-networkd-wait-online.service
+disable systemd-network-generator.service

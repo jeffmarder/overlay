@@ -3,7 +3,7 @@
 My local Gentoo overlay (repo name `local`). It holds two things:
 
 - `app-meta/environment`, one metapackage that lists every program I install, with roles
-  as USE flags;
+  as USE flags, and `app-meta/presets`, the services those machines enable;
 - packages for software Gentoo lacks, or gets wrong. The Gentoo counterpart of `packages/`
   in my NixOS repo.
 
@@ -12,6 +12,7 @@ My local Gentoo overlay (repo name `local`). It holds two things:
 | Package | What |
 |---|---|
 | `app-meta/environment` | The metapackage. Installs nothing itself; depends on everything I want. Programs outside a `role? ( ... )` block go on every machine, the rest only where that role is switched on. See "The metapackage" below |
+| `app-meta/presets` | The systemd preset file: which services a machine enables, by role (`files/ROLE.preset`). Enables nothing by itself; on a new machine, `systemctl preset-all --preset-mode=enable-only` applies it |
 | `app-backup/rewind` | Rewind (my app): browse and restore earlier versions of files from Btrfs/Snapper home snapshots, plus its on-demand D-Bus helper, launcher entry and Dolphin menu items. Needs `dev-python/pyside quick` in `package.use` |
 | `app-laptop/framework-charge-limit` | Boot-time systemd oneshot running `framework_tool --charge-limit`; the limit (default 80) is `CHARGE_LIMIT` in `/etc/framework-charge-limit.conf` |
 | `app-laptop/fw-fanctrl` | Framework fan curve daemon (TamtamHero/fw-fanctrl), built with distutils-r1 instead of upstream's install.sh (which pip-installs into `/usr` and drops its own `framework_tool` in `/usr/bin`). Uses `app-laptop/framework_tool` from ::gentoo |
@@ -89,7 +90,7 @@ was dropped. Read the `--depclean` list before saying yes.
 The new version makes the world update re-merge the metapackage on every machine, so
 its installed dependency record (what `equery depends` and `qdepends` read) always
 matches the list. `qlist -Iv app-meta/environment` shows which list a machine has. A
-second change on the same day needs no second bump.
+second change on the same day is a revision: `-r1`.
 
 A forgotten bump is not a broken update. Portage reads an installed package's
 dependencies from the overlay's ebuild, not from its record of the install

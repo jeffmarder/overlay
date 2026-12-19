@@ -8,7 +8,7 @@ PYTHON_COMPAT=( python3_{12..14} )
 
 inherit desktop distutils-r1 optfeature xdg
 
-DESCRIPTION="Browse and restore earlier versions of your files from Btrfs/Snapper home snapshots"
+DESCRIPTION="Browse and restore earlier versions of your files"
 HOMEPAGE="https://github.com/jeffmarder/rewind"
 SRC_URI="https://github.com/jeffmarder/${PN}/archive/refs/tags/v${PV}.tar.gz -> ${P}.gh.tar.gz"
 

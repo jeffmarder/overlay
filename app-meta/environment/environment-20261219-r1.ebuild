@@ -24,6 +24,7 @@ RDEPEND="
 	app-editors/nano
 	app-editors/neovim
 	app-eselect/eselect-repository
+	app-meta/presets
 	app-misc/fastfetch
 	app-misc/jq
 	app-portage/cpuid2cpuflags
