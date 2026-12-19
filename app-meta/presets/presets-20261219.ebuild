@@ -35,7 +35,7 @@ pkg_postinst() {
 		elog "Nothing was enabled or disabled. On a new machine, enable everything"
 		elog "listed here and in systemd's own presets, and disable nothing:"
 		elog "  systemctl preset-all --preset-mode=enable-only"
-		elog "For one unit: systemctl preset --now UNIT"
+		elog "Later, for a unit added to the list: systemctl enable --now UNIT"
 		if use desktop; then
 			elog "Sound for user sessions is not a preset (Gentoo has no default"
 			elog "\"disable *\" for user units, so preset-all would enable them all):"

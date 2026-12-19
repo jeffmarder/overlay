@@ -2,7 +2,8 @@
 # Roles are USE flags, set per machine in /etc/portage/hosts/<hostname>/package.use.
 # The version is the date of the last change. After editing the list, rename the
 # file to today's date so every machine re-merges it on its next world update.
-# The kernel is listed twice: the current one, and a 6.18 fallback.
+# The kernel is listed twice: the current one, and a 6.18 fallback. The first line's
+# lower bound sits just above the fallback series, so one kernel can never satisfy both.
 
 EAPI=8
 
@@ -58,7 +59,7 @@ RDEPEND="
 	sys-fs/cryptsetup
 	sys-fs/dosfstools
 	sys-fs/fuse:0
-	sys-kernel/gentoo-kernel-bin
+	>=sys-kernel/gentoo-kernel-bin-6.19
 	=sys-kernel/gentoo-kernel-bin-6.18*
 	sys-kernel/linux-firmware
 	sys-kernel/scx
