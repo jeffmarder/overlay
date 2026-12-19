@@ -33,8 +33,8 @@ Two Git repositories that work together:
 They meet in three files, all in `/etc/portage`:
 
 - `repos.conf/local.conf` registers this overlay with Portage;
-- `package.accept_keywords/local` accepts its `~amd64` packages (including `app-meta/*`);
-- `hosts/NAME/package.use` has the line `app-meta/* role role ...`, which says which roles
+- `package.accept_keywords/local` accepts its `~amd64` packages (`*/*::local ~amd64`);
+- `hosts/NAME/package.use` has the line `app-meta/*::local role role ...`, which says which roles
   that machine gets.
 
 The USE flags the packages above ask for (`dev-python/pyside quick`,
@@ -60,27 +60,42 @@ The overlay lives in `/var/db/repos/local`, owned by me, because Portage reads i
 
 ## The metapackage
 
-`/var/lib/portage/world` holds one line, `app-meta/environment`. Anything not reachable
-from the metapackage is removed by `emerge --depclean`, so its `RDEPEND` is the single
-list of what is installed.
+`/var/lib/portage/world` holds one line, `app-meta/environment`. The metapackage lists
+the programs I choose. The system profile and the `@kernel-lts` set in
+`world_sets` also keep packages installed.
+
+The base includes snapshot tools. The desktop role adds Btrfs Assistant and Rewind.
+Development and virtualization work independently of the desktop. With the desktop
+enabled, they also bring in VSCodium and Zed, and virt-manager, respectively.
 
 | To | Do |
 |---|---|
 | Try a program | `sudo emerge -1 category/foo` (does not touch world) |
-| Keep it | add `category/foo` to `RDEPEND`, under a role or outside one; rename; commit |
-| Remove a program everywhere | delete its line; rename; commit |
+| Keep it | add `category/foo` to `RDEPEND`, under a role or outside one; commit |
+| Remove a program everywhere | delete its line; commit |
 | Add a role | add the flag to `IUSE` and a `flag? ( ... )` block; switch it on in a machine's host file |
 
-**After any change, rename the ebuild** to a new version, so Portage sees a new list:
+**After any change**, run the usual update. The ebuild keeps its name and version:
 
 ```sh
-cd /var/db/repos/local/app-meta/environment
-git mv environment-*.ebuild environment-$(date +%Y%m%d).ebuild    # add .1 for a second change that day
-sudo emerge -avuDN @world
+sudo emerge -avuDN --changed-deps=y @world
 sudo emerge --ask --depclean
 ```
 
 Read the `--depclean` list before saying yes.
+
+This works because Portage reads an installed package's dependencies from the overlay's
+ebuild, not from its record of the install (`--dynamic-deps`, on by default; see
+emerge(1)). Checked with pretend runs on Portage 3.0.83: a line added at the same version
+is offered by the world update, and a line removed is offered by `--depclean`.
+
+The update uses `--changed-deps=y` to refresh installed dependency records,
+including the one used by `equery depends` and `qdepends`. This option applies
+to the whole update. Review the proposed rebuilds.
+
+Only the dependency list gets this treatment. Bump the revision when changing
+what a package installs. Keep patches for local packages in their own `files/`
+directories, as in `app-laptop/fw-fanctrl`.
 
 ## Updating a -bin package
 
@@ -89,10 +104,10 @@ Read the `--depclean` list before saying yes.
    (downloads the new release and records its checksums in `Manifest`).
 3. Check upstream's changes for new runtime dependencies:
    `ldd` the bundled binaries and look for "not found".
-4. `sudo emerge -av app-misc/libation-bin`, then commit.
+4. `sudo emerge -av1 app-misc/libation-bin`, then commit.
 
 ## Adding a package
 
-A new category needs a line in `profiles/categories`. A new package needs its `~amd64`
-line in `/etc/portage/package.accept_keywords/local`, and a line in the metapackage if it
-should be installed everywhere its role is.
+List new local categories in `profiles/categories`. The repository rule
+`*/*::local ~amd64` covers new packages. Add each program you want to keep
+to the metapackage under the appropriate role.

@@ -1,6 +1,7 @@
 # Everything I want installed. The world file holds only this package.
 # Roles are USE flags, set per machine in /etc/portage/hosts/<hostname>/package.use.
-# After any change: git mv this file to today's date, so Portage sees a new version.
+# Edit dependencies in place. Use --changed-deps=y on the world update to refresh
+# the installed record without changing this version.
 
 EAPI=8
 
@@ -14,12 +15,10 @@ KEYWORDS="~amd64"
 IUSE="desktop productivity media dev virt laptop framework gaming"
 
 RDEPEND="
-	app-admin/btrfs-assistant
 	app-admin/chezmoi
 	app-admin/eclean-kernel
 	app-admin/needrestart
 	app-admin/sudo
-	app-backup/rewind
 	app-backup/snapper
 	app-editors/nano
 	app-editors/neovim
@@ -62,7 +61,10 @@ RDEPEND="
 	sys-kernel/scx
 	sys-process/htop
 	desktop? (
+		app-admin/btrfs-assistant
+		app-backup/rewind
 		app-cdr/isoimagewriter
+		gui-apps/sddm
 		gui-apps/wl-clipboard
 		gui-terms/ghostty
 		kde-apps/ark
@@ -98,7 +100,6 @@ RDEPEND="
 		www-client/vivaldi
 		x11-misc/ydotool
 		x11-terms/kitty
-	gui-apps/sddm
 	)
 	productivity? (
 		app-misc/libation-bin
@@ -117,8 +118,10 @@ RDEPEND="
 		app-containers/podman-compose
 		app-containers/skopeo
 		app-editors/helix
-		app-editors/vscodium
-		app-editors/zed
+		desktop? (
+			app-editors/vscodium
+			app-editors/zed
+		)
 		app-shells/direnv
 		dev-build/just
 		dev-lang/babashka-bin
@@ -133,7 +136,9 @@ RDEPEND="
 	)
 	virt? (
 		app-emulation/libvirt
-		app-emulation/virt-manager
+		desktop? (
+			app-emulation/virt-manager
+		)
 		app-emulation/virtiofsd
 	)
 	laptop? (

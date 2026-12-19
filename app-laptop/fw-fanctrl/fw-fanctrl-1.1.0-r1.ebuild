@@ -24,6 +24,8 @@ RDEPEND="
 	<dev-python/jsonschema-5[${PYTHON_USEDEP}]
 "
 
+PATCHES=( "${FILESDIR}/smooth-fan-speed.patch" )
+
 src_prepare() {
 	distutils-r1_src_prepare
 
