@@ -1,0 +1,12 @@
+BDEPEND=virtual/pkgconfig
+DEFINED_PHASES=install postinst
+DESCRIPTION=Monthly btrfs scrub timer, one instance per filesystem
+EAPI=8
+HOMEPAGE=https://btrfs.readthedocs.io/en/latest/Scrub.html
+INHERIT=systemd
+KEYWORDS=~amd64
+LICENSE=GPL-2
+RDEPEND=sys-fs/btrfs-progs
+SLOT=0
+_eclasses_=toolchain-funcs	58a918e3a42d0156f010dcfd43725be5	systemd	a964c0cbe818b5729da1dbfcee5be861
+_md5_=69547d1c6f3b7ba22b313cd9c2331156

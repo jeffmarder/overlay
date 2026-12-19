@@ -2,6 +2,7 @@
 # Roles are USE flags, set per machine in /etc/portage/hosts/<hostname>/package.use.
 # Edit dependencies in place. Use --changed-deps=y on the world update to refresh
 # the installed record without changing this version.
+# The kernel is listed twice: the current one, and a 6.18 fallback.
 
 EAPI=8
 
@@ -57,6 +58,7 @@ RDEPEND="
 	sys-fs/dosfstools
 	sys-fs/fuse:0
 	sys-kernel/gentoo-kernel-bin
+	=sys-kernel/gentoo-kernel-bin-6.18*
 	sys-kernel/linux-firmware
 	sys-kernel/scx
 	sys-process/htop

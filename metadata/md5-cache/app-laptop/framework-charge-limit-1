@@ -1,0 +1,12 @@
+BDEPEND=virtual/pkgconfig
+DEFINED_PHASES=install postinst
+DESCRIPTION=Set the Framework laptop battery charge limit at every boot
+EAPI=8
+HOMEPAGE=https://github.com/FrameworkComputer/framework-system
+INHERIT=systemd
+KEYWORDS=~amd64
+LICENSE=GPL-2
+RDEPEND=app-laptop/framework_tool
+SLOT=0
+_eclasses_=toolchain-funcs	58a918e3a42d0156f010dcfd43725be5	systemd	a964c0cbe818b5729da1dbfcee5be861
+_md5_=9b7bd57acd1e219ac5f2a2072c412d4d

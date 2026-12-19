@@ -61,8 +61,9 @@ The overlay lives in `/var/db/repos/local`, owned by me, because Portage reads i
 ## The metapackage
 
 `/var/lib/portage/world` holds one line, `app-meta/environment`. The metapackage lists
-the programs I choose. The system profile and the `@kernel-lts` set in
-`world_sets` also keep packages installed.
+the programs I choose, and the system profile keeps its own packages installed. The
+kernel is listed twice, the current `gentoo-kernel-bin` and a 6.18 fallback
+(`=sys-kernel/gentoo-kernel-bin-6.18*`); change that line to switch the fallback series.
 
 The base includes snapshot tools. The desktop role adds Btrfs Assistant and Rewind.
 Development and virtualization work independently of the desktop. With the desktop
