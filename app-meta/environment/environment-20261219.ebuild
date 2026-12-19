@@ -1,7 +1,7 @@
 # Everything I want installed. The world file holds only this package.
 # Roles are USE flags, set per machine in /etc/portage/hosts/<hostname>/package.use.
-# Edit dependencies in place. Use --changed-deps=y on the world update to refresh
-# the installed record without changing this version.
+# The version is the date of the last change. After editing the list, rename the
+# file to today's date so every machine re-merges it on its next world update.
 # The kernel is listed twice: the current one, and a 6.18 fallback.
 
 EAPI=8

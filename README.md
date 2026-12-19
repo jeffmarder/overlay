@@ -72,31 +72,35 @@ enabled, they also bring in VSCodium and Zed, and virt-manager, respectively.
 | To | Do |
 |---|---|
 | Try a program | `sudo emerge -1 category/foo` (does not touch world) |
-| Keep it | add `category/foo` to `RDEPEND`, under a role or outside one; commit |
-| Remove a program everywhere | delete its line; commit |
+| Keep it | add `category/foo` to `RDEPEND`, under a role or outside one; bump, commit |
+| Remove a program everywhere | delete its line; bump, commit |
 | Add a role | add the flag to `IUSE` and a `flag? ( ... )` block; switch it on in a machine's host file |
 
-**After any change**, run the usual update. The ebuild keeps its name and version:
+**After any change**, bump the version to today's date and run the usual update:
 
 ```sh
-sudo emerge -avuDN --changed-deps=y @world
+git mv app-meta/environment/environment-*.ebuild app-meta/environment/environment-$(date +%Y%m%d).ebuild
+sudo emerge -avuDN @world
 sudo emerge --ask --depclean
 ```
 
 Read the `--depclean` list before saying yes.
 
-This works because Portage reads an installed package's dependencies from the overlay's
-ebuild, not from its record of the install (`--dynamic-deps`, on by default; see
-emerge(1)). Checked with pretend runs on Portage 3.0.83: a line added at the same version
-is offered by the world update, and a line removed is offered by `--depclean`.
+The new version makes the world update re-merge the metapackage on every machine, so
+its installed dependency record (what `equery depends` and `qdepends` read) always
+matches the list. `qlist -Iv app-meta/environment` shows which list a machine has. A
+second change on the same day needs no second bump.
 
-The update uses `--changed-deps=y` to refresh installed dependency records,
-including the one used by `equery depends` and `qdepends`. This option applies
-to the whole update. Review the proposed rebuilds.
+A forgotten bump is not a broken update. Portage reads an installed package's
+dependencies from the overlay's ebuild, not from its record of the install
+(`--dynamic-deps`, on by default; see emerge(1)). Checked with pretend runs on Portage
+3.0.83: a line added at the same version is offered by the world update, and a line
+removed is offered by `--depclean`. Only the installed record stays old until the next
+bump.
 
-Only the dependency list gets this treatment. Bump the revision when changing
-what a package installs. Keep patches for local packages in their own `files/`
-directories, as in `app-laptop/fw-fanctrl`.
+The same rule holds for every package here: bump the version or revision when it
+changes. Keep patches for local packages in their own `files/` directories, as in
+`app-laptop/fw-fanctrl`.
 
 ## Updating a -bin package
 
