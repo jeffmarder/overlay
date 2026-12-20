@@ -34,6 +34,7 @@ RDEPEND="
 	app-portage/portage-utils
 	app-portage/ufed
 	app-shells/bash-completion
+	app-shells/fish
 	app-shells/fzf
 	app-shells/zsh
 	app-shells/zsh-autosuggestions
@@ -45,6 +46,7 @@ RDEPEND="
 	net-firewall/ufw
 	net-misc/networkmanager
 	net-wireless/bluez
+	net-wireless/iw
 	net-wireless/wireless-regdb
 	sys-apps/bat
 	sys-apps/eza
@@ -71,6 +73,7 @@ RDEPEND="
 		gui-apps/sddm
 		gui-apps/wl-clipboard
 		gui-terms/ghostty
+		gui-terms/ghostty-themes
 		kde-apps/ark
 		kde-apps/dolphin
 		kde-apps/filelight
