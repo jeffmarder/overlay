@@ -16,7 +16,7 @@ My local Gentoo overlay (repo name `local`). It holds two things:
 | `app-backup/rewind` | Rewind (my app): browse and restore earlier versions of files from Btrfs/Snapper home snapshots, plus its on-demand D-Bus helper, launcher entry and Dolphin menu items. Needs `dev-python/pyside quick` in `package.use` |
 | `app-laptop/framework-charge-limit` | Boot-time systemd oneshot running `framework_tool --charge-limit`; the limit (default 80) is `CHARGE_LIMIT` in `/etc/framework-charge-limit.conf` |
 | `app-laptop/fw-fanctrl` | Framework fan curve daemon (TamtamHero/fw-fanctrl), built with distutils-r1 instead of upstream's install.sh (which pip-installs into `/usr` and drops its own `framework_tool` in `/usr/bin`). Uses `app-laptop/framework_tool` from ::gentoo |
-| `app-misc/libation-bin` | Libation from upstream's self-contained RPM. GURU's `app-misc/libation` builds from source and requires the source-built .NET SDK |
+| `app-misc/libation-bin` | Libation from upstream's self-contained `.deb`. GURU's `app-misc/libation` builds from source and requires the source-built .NET SDK |
 | `dev-lang/babashka-bin` | Babashka (`bb`), the fast-starting Clojure scripting interpreter, from upstream's static release binary. Not in ::gentoo or GURU |
 | `gui-terms/ghostty-themes` | The color themes Ghostty normally bundles, installed to `/usr/share/ghostty/themes`. ::gentoo builds `gui-terms/ghostty` without them (`-Demit-themes=false`) because some themes in the collection carry no license statement. The version is the date of the theme pack; the matching name is `_iterm2_color_schemes_uri` in the ::gentoo Ghostty ebuild |
 | `media-gfx/dotwork` | Dotwork (my app): a QR code designer for Plasma, with its launcher entry and icon. Needs `dev-python/pyside quick` in `package.use`, like Rewind |
@@ -106,6 +106,29 @@ The same rule holds for every package here: bump the version or revision when it
 changes. Keep patches for local packages in their own `files/` directories, as in
 `app-laptop/fw-fanctrl`.
 
+## Checking for new versions
+
+`nvchecker.toml` lists the upstream of each package here that has one. nvchecker is
+`dev-util/nvchecker` in GURU; `uvx --from nvchecker nvchecker` runs it without installing.
+
+```sh
+nvchecker -c nvchecker.toml     # ask each upstream; writes new_ver.json (not committed)
+nvcmp -c nvchecker.toml         # list the packages that are behind
+```
+
+`old_ver.json` records the version each ebuild is at. After bumping an ebuild, record
+the new version and commit the file with the bump:
+
+```sh
+nvtake -c nvchecker.toml app-misc/libation-bin
+```
+
+The GitHub entries need no token for a list this short (GitHub allows 60 anonymous
+requests an hour). `gui-terms/ghostty-themes` has no upstream release of its own: its
+entry reads the pack name from the `gui-terms/ghostty` ebuild Portage would install on
+this machine, so it reports a new pack when a Ghostty update is due. `rewind` and
+`dotwork` are mine and are not listed.
+
 ## Updating a -bin package
 
 1. `git mv app-misc/libation-bin/libation-bin-OLD.ebuild app-misc/libation-bin/libation-bin-NEW.ebuild`
@@ -113,10 +136,13 @@ changes. Keep patches for local packages in their own `files/` directories, as i
    (downloads the new release and records its checksums in `Manifest`).
 3. Check upstream's changes for new runtime dependencies:
    `ldd` the bundled binaries and look for "not found".
-4. `sudo emerge -av1 app-misc/libation-bin`, then commit.
+4. `sudo emerge -av1 app-misc/libation-bin`.
+5. `nvtake -c nvchecker.toml app-misc/libation-bin`, then commit.
 
 ## Adding a package
 
 List new local categories in `profiles/categories`. The repository rule
 `*/*::local ~amd64` covers new packages. Add each program you want to keep
-to the metapackage under the appropriate role.
+to the metapackage under the appropriate role. If the package has an upstream
+that releases, add it to `nvchecker.toml` and record its version with
+`nvtake -c nvchecker.toml category/foo=VERSION`.

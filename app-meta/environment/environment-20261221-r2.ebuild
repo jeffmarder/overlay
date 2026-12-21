@@ -70,8 +70,10 @@ RDEPEND="
 		app-admin/btrfs-assistant
 		app-backup/rewind
 		app-cdr/isoimagewriter
+		gui-apps/grim
 		gui-apps/sddm
 		gui-apps/wl-clipboard
+		gui-apps/wtype
 		gui-terms/ghostty
 		gui-terms/ghostty-themes
 		kde-apps/ark
@@ -135,9 +137,11 @@ RDEPEND="
 		dev-lang/clojure
 		dev-lang/elixir
 		dev-python/uv
+		dev-util/clojure-tools
 		dev-util/github-cli
 		dev-util/pkgcheck
 		dev-util/pkgdev
+		dev-util/nvchecker
 		dev-vcs/lazygit
 		net-libs/nodejs
 	)

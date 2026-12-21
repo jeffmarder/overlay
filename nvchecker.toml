@@ -1,0 +1,39 @@
+# Upstream versions of the packages here, for nvchecker (dev-util/nvchecker in GURU).
+# See "Checking for new versions" in README.md.
+#
+# old_ver.json is the version each ebuild is at and is committed.
+# new_ver.json is what upstream had at the last check and is not.
+
+[__config__]
+oldver = "old_ver.json"
+newver = "new_ver.json"
+
+["app-laptop/fw-fanctrl"]
+source = "github"
+github = "TamtamHero/fw-fanctrl"
+use_max_tag = true
+prefix = "v"
+
+["app-misc/libation-bin"]
+source = "github"
+github = "LibationOrg/Libation"
+use_latest_release = true
+prefix = "v"
+
+["dev-lang/babashka-bin"]
+source = "github"
+github = "babashka/babashka"
+use_latest_release = true
+prefix = "v"
+
+["net-vpn/netbird-bin"]
+source = "github"
+github = "netbirdio/netbird"
+use_latest_release = true
+prefix = "v"
+
+# The theme pack follows Ghostty: this is the pack named by the gui-terms/ghostty
+# ebuild Portage would install on this machine.
+["gui-terms/ghostty-themes"]
+source = "cmd"
+cmd = "grep -o 'ghostty-themes-release-[0-9]*' \"$(equery which gui-terms/ghostty)\" | head -n1 | sed 's/.*-//'"

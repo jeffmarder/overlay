@@ -6,7 +6,7 @@
 		<name>Jeff Marder</name>
 	</maintainer>
 	<upstream>
-		<remote-id type="github">rmcrackan/Libation</remote-id>
+		<remote-id type="github">LibationOrg/Libation</remote-id>
 	</upstream>
 	<longdescription lang="en">
 		Libation manages and downloads an Audible audiobook library. This package

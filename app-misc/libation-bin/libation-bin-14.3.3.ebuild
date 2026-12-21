@@ -3,11 +3,13 @@
 
 EAPI=8
 
-inherit desktop optfeature rpm xdg
+inherit desktop optfeature unpacker xdg
 
 DESCRIPTION="Audible audiobook manager (upstream self-contained build)"
-HOMEPAGE="https://github.com/rmcrackan/Libation"
-SRC_URI="https://github.com/rmcrackan/Libation/releases/download/v${PV}/Libation.${PV}-linux-chardonnay-amd64.rpm"
+HOMEPAGE="https://github.com/LibationOrg/Libation"
+# The .deb, not the RPM: from 14.3 the RPM has a zstd payload that rpm2tar
+# (app-arch/rpm2targz 2021.03.16) cannot unpack.
+SRC_URI="https://github.com/LibationOrg/Libation/releases/download/v${PV}/Libation.${PV}-linux-chardonnay-amd64.deb"
 S="${WORKDIR}"
 
 LICENSE="GPL-3"
@@ -16,6 +18,8 @@ KEYWORDS="-* ~amd64"
 # Prebuilt upstream binaries, including the bundled .NET runtime.
 RESTRICT="strip"
 QA_PREBUILT="opt/libation/*"
+
+BDEPEND="$(unpacker_src_uri_depends)"
 
 # Linked directly (ldd) or loaded at runtime (dlopen) by the bundled runtime,
 # SkiaSharp and Avalonia. glibc and libstdc++ come with @system.
@@ -41,9 +45,13 @@ RDEPEND="
 src_install() {
 	# Keep upstream's file modes (the launchers are executable).
 	dodir /opt
-	cp -a usr/lib64/libation "${ED}"/opt/libation || die
+	cp -a usr/lib/libation "${ED}"/opt/libation || die
 
-	# What the RPM's own install script does, pointing at /opt.
+	# The runtime's LTTng trace provider, the one file here that needs
+	# liblttng-ust. Upstream's 14.2.5 build did not ship it.
+	rm "${ED}"/opt/libation/libcoreclrtraceptprovider.so || die
+
+	# What the package's own install script does, pointing at /opt.
 	dosym ../../opt/libation/Libation /usr/bin/libation
 	dosym ../../opt/libation/LibationCli /usr/bin/libationcli
 	dosym ../../opt/libation/Hangover /usr/bin/hangover

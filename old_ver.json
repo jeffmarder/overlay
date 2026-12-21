@@ -1,0 +1,29 @@
+{
+  "version": 2,
+  "data": {
+    "app-laptop/fw-fanctrl": {
+      "version": "1.1.0"
+    },
+    "app-misc/libation-bin": {
+      "version": "14.3.3",
+      "gitref": "refs/tags/v14.3.3",
+      "url": "https://github.com/LibationOrg/Libation/releases/tag/v14.3.3",
+      "creation_time": "2026-12-19T01:35:31Z"
+    },
+    "dev-lang/babashka-bin": {
+      "version": "1.13.232",
+      "gitref": "refs/tags/v1.13.232",
+      "url": "https://github.com/babashka/babashka/releases/tag/v1.13.232",
+      "creation_time": "2026-12-16T20:55:06Z"
+    },
+    "gui-terms/ghostty-themes": {
+      "version": "20260216"
+    },
+    "net-vpn/netbird-bin": {
+      "version": "0.85.2",
+      "gitref": "refs/tags/v0.85.2",
+      "url": "https://github.com/netbirdio/netbird/releases/tag/v0.85.2",
+      "creation_time": "2026-12-17T18:13:05Z"
+    }
+  }
+}
