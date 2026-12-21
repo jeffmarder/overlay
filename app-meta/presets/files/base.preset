@@ -4,7 +4,7 @@ enable avahi-daemon.service
 enable bluetooth.service
 enable fail2ban.service
 enable sshd.service
-enable ufw.service
+enable firewalld.service
 enable scx_loader.service
 enable fstrim.timer
 enable snapper-cleanup.timer

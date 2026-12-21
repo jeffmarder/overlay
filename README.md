@@ -42,8 +42,8 @@ They meet in three files, all in `/etc/portage`:
 The USE flags the packages above ask for (`dev-python/pyside quick`,
 `net-libs/webkit-gtk keyring`) are in `/etc/portage/package.use/` too.
 
-The full description of the setup is `gentoo-pattern.md` in the `/etc/portage` repository;
-setting up a new machine is its `README.md`.
+The full description of the setup is `environment-package-pattern.md` in the
+`/etc/portage` repository; setting up a new machine is its `README.md`.
 
 ## Using it on a machine
 

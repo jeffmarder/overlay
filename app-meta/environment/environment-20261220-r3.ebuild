@@ -43,7 +43,7 @@ RDEPEND="
 	dev-vcs/git
 	net-analyzer/fail2ban
 	net-dns/avahi
-	net-firewall/ufw
+	net-firewall/firewalld
 	net-misc/networkmanager
 	net-wireless/bluez
 	net-wireless/iw
