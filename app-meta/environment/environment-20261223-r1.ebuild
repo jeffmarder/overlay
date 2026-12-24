@@ -134,11 +134,11 @@ RDEPEND="
 		app-shells/direnv
 		dev-build/just
 		dev-lang/babashka-bin
-		dev-lang/clojure
 		dev-lang/elixir
 		dev-python/uv
 		dev-util/clojure-tools
 		dev-util/github-cli
+		dev-util/opencode-bin
 		dev-util/pkgcheck
 		dev-util/pkgdev
 		dev-util/nvchecker
